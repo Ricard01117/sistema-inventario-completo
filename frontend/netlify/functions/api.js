@@ -1,12 +1,12 @@
-﻿import express from "express";
+import express from "express";
 import serverless from "serverless-http";
-import { getConnectionString } from "@netlify/database";
+
 import pg from "pg";
 
 const { Pool } = pg;
 
 const pool = new Pool({
-  connectionString: getConnectionString(),
+  connectionString: process.env.NETLIFY_DB_URL,
 });
 
 const app = express();
